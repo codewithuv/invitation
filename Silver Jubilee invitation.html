@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Jubilee invitation</title>
+<meta name="claude:search" content="A 3D wedding anniversary invitation website for a silver jubilee (25 years of marriage), in English and Hindi. A maroon and silver card opens in 3D while marigold and rose petals fall; below are the date, venue with a map QR code, a countdown, and Then and Now photo frames. Also called an e-invite, invitation card or rajat jayanti card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0713;--bg2:#5c1021;--ink:#fbf2e8;--soft:#e9d6cf;--silver:#dcdee4;--gold:#f4a62a;--rose:#e2486b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.hi{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif}
+.yatra{font-family:"Yatra One","Tiro Devanagari Hindi",serif;font-weight:400}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;max-height:980px;background:radial-gradient(ellipse 70% 55% at 50% 48%,#8a1d33 0%,#5c1021 45%,var(--bg) 100%);overflow:hidden;display:grid}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.top{position:relative;z-index:2;align-self:start;text-align:center;padding:22px 16px 0;pointer-events:none}
+.top p{margin:0;color:var(--gold);font-size:18px}
+.top h1{font-size:clamp(20px,3vw,28px);color:var(--silver);margin-top:4px}
+.bottom{position:relative;z-index:2;align-self:end;justify-self:center;text-align:center;padding:0 16px 26px;display:grid;gap:10px;justify-items:center}
+.open{min-height:48px;padding:10px 28px;border-radius:999px;border:1px solid #f6d59a;background:linear-gradient(180deg,#f7b84a,#d9851a);color:#3a0713;font-weight:600;font-size:17px;box-shadow:0 6px 24px #0007}
+.open:hover{filter:brightness(1.08)}
+.scrollhint{color:var(--soft);font-size:14px;text-decoration:none}
+.fallback{display:none;position:relative;z-index:1;align-self:center;justify-self:center;width:min(86vw,360px);aspect-ratio:3/4.2;border:3px double var(--silver);border-radius:10px;background:linear-gradient(160deg,#7a1428,#4a0b18);text-align:center;padding:40px 20px;place-content:center;gap:10px}
+.fallback b{font:400 110px/1 Marcellus,serif;color:var(--silver)}
+.nogl .fallback{display:grid}
+.nogl canvas{display:none}
+</style>
+<header class="hero" id="hero">
+  <canvas id="scene" aria-label="3D invitation card. Tap to open it."></canvas>
+  <div class="fallback" aria-hidden="true">
+    <span class="hi" style="color:var(--gold)">॥ श्री गणेशाय नमः ॥</span>
+    <b>25</b>
+    <h2 style="color:var(--silver);font-size:34px">Silver Jubilee</h2>
+    <span class="yatra" style="color:var(--gold);font-size:34px">रजत जयंती</span>
+  </div>
+  <div class="top">
+    <p class="hi">॥ श्री गणेशाय नमः ॥</p>
+    <h1>Silver Jubilee · रजत जयंती</h1>
+  </div>
+  <div class="bottom">
+    <button class="open" id="openBtn" type="button">Open the invitation</button>
+    <a class="scrollhint" href="#invite">Scroll for details ↓</a>
+  </div>
+</header>
+
+<style>
+.invite{background:var(--bg);text-align:center}
+.invite .wrap{max-width:820px}
+.names{display:grid;gap:6px;margin:26px 0}
+.names .hi{font-size:clamp(30px,5vw,46px);color:var(--ink);line-height:1.25}
+.names .amp{color:var(--gold);font-family:Marcellus,serif;font-size:30px}
+.names h2{color:var(--silver);font-size:clamp(22px,3.2vw,30px);margin-top:8px}
+.lead{font-size:clamp(19px,2.4vw,23px);line-height:1.7;margin:0 auto;max-width:34em}
+.en{color:var(--soft);max-width:36em;margin:14px auto 0}
+.rule{width:min(320px,70%);height:18px;margin:26px auto;background:radial-gradient(circle,var(--gold) 0 4px,transparent 5px) center/18px 18px no-repeat,linear-gradient(90deg,transparent,var(--silver),transparent) center/100% 1px no-repeat}
+.kicker{color:var(--gold);font-size:clamp(26px,4vw,38px)}
+</style>
+<section class="band invite" id="invite">
+  <div class="wrap">
+    <p class="kicker yatra" style="margin:0">रजत जयंती समारोह</p>
+    <h2 style="font-size:clamp(32px,5vw,50px);color:var(--silver);margin-top:6px">25 years together</h2>
+    <div class="rule"></div>
+    <p class="lead hi">ईश्वर की असीम कृपा एवं आप सभी के आशीर्वाद से हमारे पूज्य माता-पिता के सुखमय वैवाहिक जीवन के 25 वर्ष पूर्ण हो रहे हैं। इस शुभ अवसर पर आप सपरिवार सादर आमंत्रित हैं।</p>
+    <p class="en">By God's grace and your blessings, our beloved parents complete 25 years of married life. We warmly invite you and your family to celebrate with us.</p>
+    <div class="names">
+      <span class="hi">श्री सूर्य नारायण गुप्ता</span>
+      <span class="amp">&amp;</span>
+      <span class="hi">श्रीमती सुमन गुप्ता</span>
+      <h2>Surya Narayan Gupta &amp; Suman Gupta</h2>
+    </div>
+  </div>
+</section>
+
+<style>
+.details{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:#ffffff0d;border:1px solid #ffffff26;border-radius:16px;padding:26px 24px;display:grid;gap:8px;align-content:start;text-align:center;justify-items:center}
+.card h3{font-size:24px;color:var(--silver)}
+.card .hi{font-size:24px;color:var(--gold)}
+.big{font:400 clamp(40px,6vw,58px)/1 Marcellus,serif;color:var(--ink)}
+.card p{margin:0;color:var(--soft)}
+.qr{width:184px;height:184px;background:#fff;border-radius:12px;padding:10px;margin:6px 0}
+.qr svg{width:100%;height:100%;display:block}
+.map{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:8px}
+.cd div{background:#00000033;border-radius:12px;padding:12px 4px}
+.cd b{display:block;font:400 clamp(28px,4vw,40px)/1.1 Marcellus,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--soft)}
+</style>
+<section class="band details" id="details">
+  <div class="wrap grid">
+    <div class="card">
+      <span class="hi">शुभ तिथि</span>
+      <h3>Date &amp; time</h3>
+      <div class="big">27 Feb 2027</div>
+      <p class="hi" style="color:var(--ink);font-size:20px">शनिवार, सायं 7:00 बजे से</p>
+      <p>Saturday, 7:00 PM onwards</p>
+    </div>
+    <div class="card">
+      <span class="hi">स्थान</span>
+      <h3>Maharani Hotel, Basti</h3>
+      <p class="hi" style="color:var(--ink);font-size:20px">महारानी होटल, बस्ती</p>
+      <div class="qr" id="qr" role="img" aria-label="QR code that opens the venue in Google Maps"></div>
+      <p>Scan for directions</p>
+      <a class="map" id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+    <div class="card">
+      <span class="hi">उत्सव में शेष</span>
+      <h3 id="cdTitle">Counting down</h3>
+      <div class="cd" id="cd">
+        <div><b id="cdD">--</b><span>Days · दिन</span></div>
+        <div><b id="cdH">--</b><span>Hours · घंटे</span></div>
+        <div><b id="cdM">--</b><span>Mins · मिनट</span></div>
+        <div><b id="cdS">--</b><span>Secs · सेकंड</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.photos{background:var(--bg);text-align:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,36px);margin-top:30px;align-items:center}
+.frame{position:relative;aspect-ratio:4/5;border-radius:14px;padding:10px;background:linear-gradient(145deg,#f3f4f7,#9ea2ab 45%,#f8f8fa 60%,#8c9099);box-shadow:0 14px 40px #0008}
+.frame:nth-child(1){transform:rotate(-2deg)}.frame:nth-child(2){transform:rotate(2deg)}
+.inner{width:100%;height:100%;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#6b1326,#41091a);display:grid;place-content:center;justify-items:center;gap:8px;color:var(--soft);padding:12px}
+.inner img{width:100%;height:100%;object-fit:cover;display:block}
+.inner svg{width:54px;height:54px;opacity:.75}
+.tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:var(--gold);color:var(--bg);border-radius:999px;padding:4px 16px;font-weight:600;white-space:nowrap;font-size:15px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin-top:20px;scrollbar-width:thin}
+.gal .frame{flex:0 0 min(70vw,260px);transform:none;scroll-snap-align:center}
+.galnav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff12;color:var(--ink);font-size:20px}
+.note{font-size:14px;color:#cdb3ad;margin-top:18px}
+</style>
+<section class="band photos" id="photos">
+  <div class="wrap">
+    <p class="kicker yatra" style="margin:0">तब और अब</p>
+    <h2 style="font-size:clamp(30px,4.5vw,46px);color:var(--silver)">Then &amp; now</h2>
+    <div class="pair" id="pair"></div>
+    <h2 style="font-size:clamp(26px,3.6vw,36px);color:var(--silver);margin-top:72px">Memories · यादें</h2>
+    <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+    <div class="galnav">
+      <button type="button" id="prev" aria-label="Previous photo">‹</button>
+      <button type="button" id="next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:linear-gradient(180deg,var(--bg2),#2a050e);text-align:center}
+.foot .hi{font-size:24px;color:var(--gold)}
+.foot h2{font-size:clamp(28px,4.2vw,42px);color:var(--silver);margin:8px 0 4px}
+.foot .yatra{font-size:clamp(24px,3.6vw,34px);color:var(--ink)}
+.foot p{color:var(--soft);margin:18px auto 0;max-width:30em}
+.music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:10;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 14px;border-radius:999px;border:1px solid #f6d59a;background:#3a0713e6;color:var(--ink);box-shadow:0 6px 22px #0009;backdrop-filter:blur(6px)}
+.music svg{width:22px;height:22px;fill:var(--gold)}
+.music[aria-pressed=true] .bars i{animation:eq .9s ease-in-out infinite alternate}
+.bars{display:inline-flex;gap:2px;align-items:end;height:16px}
+.bars i{width:3px;height:6px;background:var(--gold);border-radius:2px}
+.bars i:nth-child(2){animation-delay:.3s!important}.bars i:nth-child(3){animation-delay:.6s!important}
+@keyframes eq{to{height:16px}}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <span class="hi">निवेदक</span>
+    <h2>Utkarsh &amp; Pratyush Gupta</h2>
+    <span class="yatra">उत्कर्ष गुप्ता एवं प्रत्यूष गुप्ता</span>
+    <div class="rule"></div>
+    <p class="hi" style="font-size:21px;color:var(--ink)">आपकी गरिमामयी उपस्थिति हमारे लिए आशीर्वाद होगी।</p>
+    <p style="margin-top:6px">Your presence will be our blessing.</p>
+  </div>
+</footer>
+
+<button class="music" id="music" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17V8h8V3z"/></svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLabel">Play music</span>
+</button>
+<audio id="audio" loop preload="none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ===== Edit these to personalise ===== */
+const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maharani+Hotel+Basti+Uttar+Pradesh';
+const MUSIC_SRC = '';            // e.g. 'shehnai.mp3' — leave empty for the built-in soft melody
+const PHOTOS = {
+  then: '',                      // wedding-day photo (image URL or data: URI)
+  now: '',                       // recent photo
+  gallery: ['', '', '', '', '', ''] // up to any number of memories
+};
+const EVENT = new Date('2027-02-27T19:00:00+05:30');
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- QR + map link ---- */
+$('mapLink').href = MAP_URL;
+try {
+  const q = qrcode(0, 'M'); q.addData(MAP_URL); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  $('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#3a0713"/></svg>`;
+} catch (e) { $('qr').textContent = 'Map QR unavailable'; }
+
+/* ---- Countdown ---- */
+const pad = v => String(v).padStart(2, '0');
+function tick() {
+  let s = Math.floor((EVENT - Date.now()) / 1000);
+  if (s <= 0) { $('cdTitle').textContent = 'Thank you for celebrating with us'; $('cd').style.display = 'none'; return; }
+  $('cdD').textContent = Math.floor(s / 86400); s %= 86400;
+  $('cdH').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+  $('cdM').textContent = pad(Math.floor(s / 60));
+  $('cdS').textContent = pad(s % 60);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---- Photos ---- */
+const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const frame = (src, label, hint) => `<div class="frame"><div class="inner">${src ? `<img src="${esc(src)}" alt="${esc(label)}">` : `${cam}<span>${hint}</span>`}</div>${label ? `<span class="tag">${label}</span>` : ''}</div>`;
+$('pair').innerHTML = frame(PHOTOS.then, 'Then · तब', 'Wedding day photo') + frame(PHOTOS.now, 'Now · अब', 'Recent photo');
+$('gal').innerHTML = PHOTOS.gallery.map((s, i) => frame(s, '', 'Memory ' + (i + 1))).join('');
+const step = dir => { const g = $('gal'); g.scrollBy({ left: dir * (g.firstElementChild?.offsetWidth + 16 || 260), behavior: reduce ? 'auto' : 'smooth' }); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('gal').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+/* ---- Music ---- */
+let actx = null, playing = false, melodyTimer = null;
+function startSynth() {
+  if (!actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const out = actx.createGain(); out.gain.value = .5; out.connect(actx.destination);
+    const delay = actx.createDelay(); delay.delayTime.value = .38;
+    const fb = actx.createGain(); fb.gain.value = .35;
+    delay.connect(fb); fb.connect(delay); delay.connect(out);
+    actx._out = out; actx._delay = delay;
+    // tanpura-like drone: Sa and Pa
+    [[146.83, .05], [220, .035], [293.66, .025]].forEach(([f, g]) => {
+      const o = actx.createOscillator(), v = actx.createGain(), lfo = actx.createOscillator(), lg = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f; v.gain.value = g;
+      lfo.frequency.value = .15 + Math.random() * .2; lg.gain.value = g * .6;
+      lfo.connect(lg); lg.connect(v.gain); o.connect(v); v.connect(out); o.start(); lfo.start();
+    });
+  }
+  // Raag Bhupali notes (Sa Re Ga Pa Dha)
+  const notes = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25];
+  let i = 2;
+  const play = () => {
+    i = Math.max(0, Math.min(notes.length - 1, i + [-2, -1, -1, 1, 1, 2][Math.floor(Math.random() * 6)]));
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(notes[i] * .995, t); o.frequency.linearRampToValueAtTime(notes[i], t + .12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .08); g.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+    o.connect(g); g.connect(actx._out); g.connect(actx._delay); o.start(t); o.stop(t + 1.7);
+    melodyTimer = setTimeout(play, 520 + Math.random() * 700);
+  };
+  play();
+  return actx.resume();
+}
+function stopSynth() { clearTimeout(melodyTimer); actx && actx.suspend(); }
+$('music').onclick = async () => {
+  playing = !playing;
+  try {
+    if (MUSIC_SRC) { const a = $('audio'); if (!a.src) a.src = MUSIC_SRC; playing ? await a.play() : a.pause(); }
+    else playing ? await startSynth() : stopSynth();
+  } catch (e) { playing = false; }
+  $('music').setAttribute('aria-pressed', playing);
+  $('musicLabel').textContent = playing ? 'Pause music' : 'Play music';
+};
+
+/* ---- 3D card ---- */
+const hero = $('hero'), canvas = $('scene');
+let renderer;
+try { if (!window.THREE) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { hero.classList.add('nogl'); $('openBtn').style.display = 'none'; }
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+  scene.add(new THREE.AmbientLight(0xffffff, .62));
+  const key = new THREE.DirectionalLight(0xffe6c0, .85); key.position.set(3, 4, 7); scene.add(key);
+  const warm = new THREE.PointLight(0xffa040, .7, 20); warm.position.set(-4, -2, 4); scene.add(warm);
+
+  const W = 1024, H = 1434;
+  const silverFill = (c, y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#ffffff'); g.addColorStop(.45, '#b9bcc4'); g.addColorStop(.55, '#f5f6f8'); g.addColorStop(1, '#9a9ea8'); return g; };
+  function mandala(c, x, y, r, col, a) {
+    c.save(); c.translate(x, y); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 2.2;
+    for (const [rr, n, pl] of [[r, 24, .26], [r * .74, 16, .3], [r * .5, 12, .38], [r * .28, 8, .5]]) {
+      for (let i = 0; i < n; i++) { c.save(); c.rotate(i * 2 * Math.PI / n); c.beginPath(); c.ellipse(0, -rr * (1 - pl / 2), rr * pl * .3, rr * pl / 2, 0, 0, Math.PI * 2); c.stroke(); c.restore(); }
+      c.beginPath(); c.arc(0, 0, rr * (1 - pl), 0, Math.PI * 2); c.stroke();
+    }
+    c.restore();
+  }
+  function base(c) {
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#7e162b'); g.addColorStop(1, '#470a17');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = silverFill(c, 0, H); c.lineWidth = 6; c.strokeRect(34, 34, W - 68, H - 68);
+    c.lineWidth = 2; c.strokeRect(54, 54, W - 108, H - 108);
+    [[110, 110], [W - 110, 110], [110, H - 110], [W - 110, H - 110]].forEach(([x, y]) => mandala(c, x, y, 52, '#dcdee4', .8));
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+  }
+  const line = (c, y, w = 360) => { c.save(); const g = c.createLinearGradient(W / 2 - w, 0, W / 2 + w, 0); g.addColorStop(0, '#dcdee400'); g.addColorStop(.5, '#dcdee4'); g.addColorStop(1, '#dcdee400'); c.fillStyle = g; c.fillRect(W / 2 - w, y, w * 2, 2); c.fillStyle = '#f4a62a'; c.beginPath(); c.arc(W / 2, y + 1, 7, 0, Math.PI * 2); c.fill(); c.restore(); };
+  const text = (c, s, y, font, col) => { c.font = font; c.fillStyle = col; c.fillText(s, W / 2, y); };
+  function wrap(c, s, y, maxW, lh, font, col) {
+    c.font = font; c.fillStyle = col; let ln = '';
+    for (const w of s.split(' ')) { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > maxW && ln) { c.fillText(ln, W / 2, y); y += lh; ln = w; } else ln = t; }
+    c.fillText(ln, W / 2, y); return y + lh;
+  }
+  const HI = '"Tiro Devanagari Hindi", serif', EN = 'Marcellus, Georgia, serif', SANS = 'Mukta, sans-serif', YA = '"Yatra One", serif';
+  const GOLD = '#f4a62a', INK = '#fbf2e8', SOFT = '#ead7d0';
+
+  function makeTex(draw) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d'); base(c); draw(c);
+    const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  }
+  const drawCover = c => {
+    mandala(c, W / 2, 640, 430, '#dcdee4', .22);
+    text(c, '॥ श्री गणेशाय नमः ॥', 200, `46px ${HI}`, GOLD);
+    c.font = `360px ${EN}`; c.fillStyle = silverFill(c, 470, 790); c.fillText('25', W / 2, 640);
+    text(c, 'Silver Jubilee', 900, `94px ${EN}`, '#e6e8ec');
+    text(c, 'रजत जयंती', 1020, `100px ${YA}`, GOLD);
+    line(c, 1100);
+    text(c, 'Surya Narayan & Suman Gupta', 1180, `48px ${EN}`, INK);
+    text(c, '27 · 02 · 2027', 1260, `44px ${EN}`, '#cfd2d8');
+  };
+  const drawLeft = c => {
+    mandala(c, W / 2, 1150, 200, '#dcdee4', .18);
+    text(c, 'ॐ', 230, `150px ${HI}`, GOLD);
+    text(c, 'श्री गणेशाय नमः', 345, `50px ${HI}`, INK);
+    line(c, 410);
+    let y = wrap(c, 'ईश्वर की असीम कृपा एवं आप सभी के आशीर्वाद से हमारे पूज्य माता-पिता के सुखमय वैवाहिक जीवन के 25 वर्ष पूर्ण हो रहे हैं।', 500, 780, 74, `46px ${HI}`, INK);
+    y = wrap(c, 'इस शुभ अवसर पर आप सपरिवार सादर आमंत्रित हैं।', y + 10, 780, 74, `46px ${HI}`, GOLD);
+    wrap(c, "By God's grace and your blessings, our beloved parents complete 25 years of married life. We warmly invite you and your family to celebrate with us.", y + 40, 760, 56, `38px ${SANS}`, SOFT);
+  };
+  const drawRight = c => {
+    text(c, 'रजत जयंती समारोह', 200, `68px ${YA}`, GOLD);
+    text(c, 'Silver Jubilee Celebration', 280, `50px ${EN}`, '#e6e8ec');
+    line(c, 335);
+    text(c, 'श्री सूर्य नारायण गुप्ता', 425, `64px ${HI}`, INK);
+    text(c, 'एवं', 500, `40px ${HI}`, GOLD);
+    text(c, 'श्रीमती सुमन गुप्ता', 575, `64px ${HI}`, INK);
+    text(c, 'Surya Narayan Gupta & Suman Gupta', 650, `40px ${EN}`, '#cfd2d8');
+    line(c, 705, 260);
+    text(c, 'शनिवार, 27 फ़रवरी 2027', 790, `50px ${HI}`, INK);
+    text(c, 'Saturday, 27 February 2027 · 7:00 PM onwards', 850, `36px ${SANS}`, SOFT);
+    text(c, 'महारानी होटल, बस्ती', 955, `50px ${HI}`, INK);
+    text(c, 'Maharani Hotel, Basti', 1015, `36px ${SANS}`, SOFT);
+    line(c, 1075, 260);
+    text(c, 'निवेदक', 1150, `42px ${HI}`, GOLD);
+    text(c, 'उत्कर्ष गुप्ता एवं प्रत्यूष गुप्ता', 1215, `48px ${HI}`, INK);
+    text(c, 'Utkarsh & Pratyush Gupta', 1280, `40px ${EN}`, '#cfd2d8');
+  };
+
+  const card = new THREE.Group(); scene.add(card);
+  const CW = 3, CH = 4.2, T = .035;
+  const edge = new THREE.MeshStandardMaterial({ color: 0xd9dbe0, metalness: .65, roughness: .3 });
+  const mat = t => new THREE.MeshStandardMaterial({ map: t, roughness: .55, metalness: .12 });
+  const pivot = new THREE.Group(); pivot.position.set(-CW / 2, 0, T * 1.2); card.add(pivot);
+  let coverMesh, baseMesh;
+
+  // petals
+  const COUNT = innerWidth < 600 ? 90 : 160;
+  const pg = new THREE.CircleGeometry(.06, 10); pg.scale(1, 1.7, 1);
+  const petals = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, opacity: .92 }), COUNT);
+  const pal = [0xf4a62a, 0xf7c33c, 0xe8731c, 0xe2486b, 0xc81d3c, 0xf9e3e8].map(h => new THREE.Color(h));
+  const P = Array.from({ length: COUNT }, (_, i) => {
+    petals.setColorAt(i, pal[i % pal.length]);
+    return { x: (Math.random() - .5) * 14, y: Math.random() * 10 - 4, z: (Math.random() - .5) * 6 - 1, v: .35 + Math.random() * .5, s: Math.random() * 6, r: new THREE.Euler(Math.random() * 6, Math.random() * 6, 0), w: .5 + Math.random() * 1.5 };
+  });
+  petals.instanceColor.needsUpdate = true; scene.add(petals);
+  const dummy = new THREE.Object3D();
+
+  // sparkles
+  const sg = new THREE.BufferGeometry(), sp = new Float32Array(240 * 3);
+  for (let i = 0; i < sp.length; i += 3) { sp[i] = (Math.random() - .5) * 16; sp[i + 1] = (Math.random() - .5) * 10; sp[i + 2] = -3 - Math.random() * 4; }
+  sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  const sparkles = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffe9c4, size: .035, transparent: true, opacity: .8 }));
+  scene.add(sparkles);
+
+  let open = 0, target = 0, px = 0, py = 0;
+  const btn = $('openBtn');
+  const toggle = () => { target = target ? 0 : 1; if (reduce) open = target; btn.textContent = target ? 'Close the card' : 'Open the invitation'; };
+  btn.onclick = toggle;
+  let down = null;
+  canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+  canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) toggle(); down = null; });
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1; });
+
+  function resize() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(hero); resize();
+
+  const ease = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const clock = new THREE.Clock();
+  let visible = true;
+  new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(hero);
+
+  function frameLoop() {
+    requestAnimationFrame(frameLoop);
+    if (!visible) return;
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    open += (target - open) * Math.min(1, dt * 2.2);
+    const e = ease(Math.max(0, Math.min(1, open)));
+    pivot.rotation.y = -e * Math.PI * .94;
+    card.position.x = e * CW / 2;
+    card.position.y = reduce ? 0 : Math.sin(t * .9) * .06 + .1;
+    card.rotation.y += ((reduce ? 0 : px * .18) + (1 - e) * (reduce ? 0 : Math.sin(t * .5) * .12) - card.rotation.y) * .06;
+    card.rotation.x += ((reduce ? 0 : py * .1) - card.rotation.x) * .06;
+    // fit camera to card width/height
+    const wNeed = (CW + .6) + e * CW, hNeed = CH + 1.6;
+    const vfov = camera.fov * Math.PI / 180, tanH = Math.tan(vfov / 2);
+    const dist = Math.max(hNeed / 2 / tanH, wNeed / 2 / (tanH * camera.aspect));
+    camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
+    if (!reduce) {
+      for (let i = 0; i < COUNT; i++) {
+        const p = P[i];
+        p.y -= p.v * dt; p.x += Math.sin(t * p.w + p.s) * .004; p.r.x += dt * p.w; p.r.y += dt * p.w * .7;
+        if (p.y < -6) { p.y = 6 + Math.random() * 2; p.x = (Math.random() - .5) * 14; }
+        dummy.position.set(p.x, p.y, p.z); dummy.rotation.copy(p.r); dummy.updateMatrix(); petals.setMatrixAt(i, dummy.matrix);
+      }
+      petals.instanceMatrix.needsUpdate = true;
+      sparkles.material.opacity = .55 + Math.sin(t * 2) * .25;
+    }
+    renderer.render(scene, camera);
+  }
+
+  if (reduce) P.forEach((p, i) => { dummy.position.set(p.x, p.y, p.z); dummy.rotation.copy(p.r); dummy.updateMatrix(); petals.setMatrixAt(i, dummy.matrix); });
+
+  const fontsReady = Promise.race([
+    Promise.all([`60px ${HI}`, `60px ${EN}`, `60px ${YA}`, `36px ${SANS}`].map(f => document.fonts.load(f, 'रजत Silver 25'))),
+    new Promise(r => setTimeout(r, 3500))
+  ]).catch(() => {});
+  fontsReady.then(() => {
+    const cover = mat(makeTex(drawCover)), left = mat(makeTex(drawLeft)), right = mat(makeTex(drawRight));
+    const back = new THREE.MeshStandardMaterial({ color: 0x470a17, roughness: .6 });
+    coverMesh = new THREE.Mesh(new THREE.BoxGeometry(CW, CH, T), [edge, edge, edge, edge, cover, left]);
+    coverMesh.position.x = CW / 2; pivot.add(coverMesh);
+    baseMesh = new THREE.Mesh(new THREE.BoxGeometry(CW, CH, T), [edge, edge, edge, edge, right, back]);
+    card.add(baseMesh);
+    frameLoop();
+  });
+}
+}
+</script>
+</body>
+</html>
