@@ -35,9 +35,18 @@ button{font:inherit;cursor:pointer}
 .open{min-height:48px;padding:10px 28px;border-radius:999px;border:1px solid #f6d59a;background:linear-gradient(180deg,#f7b84a,#d9851a);color:#3a0713;font-weight:600;font-size:17px;box-shadow:0 6px 24px #0007}
 .open:hover{filter:brightness(1.08)}
 .scrollhint{color:var(--soft);font-size:14px;text-decoration:none}
+@media (max-width:600px){.bottom{padding-bottom:82px}}
 .fallback{display:none;position:relative;z-index:1;align-self:center;justify-self:center;width:min(86vw,360px);aspect-ratio:3/4.2;border:3px double var(--silver);border-radius:10px;background:linear-gradient(160deg,#7a1428,#4a0b18);text-align:center;padding:40px 20px;place-content:center;gap:10px}
 .fallback b{font:400 110px/1 Marcellus,serif;color:var(--silver)}
 .nogl .fallback{display:grid}
+.top{transition:opacity .4s}.is-open .top{opacity:0}
+.tools{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tools[hidden]{display:none}
+.tools button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#3a0713cc;color:var(--ink);font-size:22px;line-height:1;backdrop-filter:blur(4px)}
+.tools button:disabled{opacity:.35;cursor:default}
+.tools span{color:var(--soft);font-size:14px;padding:0 4px;min-width:84px}
+.tools:not(.narrow) .pg{display:none}
+.zhint{margin:0;color:var(--soft);font-size:13px}
 .nogl canvas{display:none}
 </style>
 <header class="hero" id="hero">
@@ -53,6 +62,14 @@ button{font:inherit;cursor:pointer}
     <h1>Silver Jubilee · रजत जयंती</h1>
   </div>
   <div class="bottom">
+    <div class="tools" id="tools" hidden>
+      <button type="button" class="pg" id="pgPrev" aria-label="Previous page">‹</button>
+      <span class="pg" id="pageLbl">Page 1 of 2</span>
+      <button type="button" class="pg" id="pgNext" aria-label="Next page">›</button>
+      <button type="button" id="zOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zIn" aria-label="Zoom in">+</button>
+    </div>
+    <p class="zhint" id="zhint" hidden>Pinch or double-tap to zoom · drag to move</p>
     <button class="open" id="openBtn" type="button">Open the invitation</button>
     <a class="scrollhint" href="#invite">Scroll for details ↓</a>
   </div>
@@ -199,11 +216,11 @@ button{font:inherit;cursor:pointer}
 {
 /* ===== Edit these to personalise ===== */
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maharani+Hotel+Basti+Uttar+Pradesh';
-const MUSIC_SRC = '';            // e.g. 'shehnai.mp3' — leave empty for the built-in soft melody
+const MUSIC_SRC = 'shehnai.mp3';  // put shehnai.mp3 next to index.html (built-in melody plays if missing)
 const PHOTOS = {
-  then: '',                      // wedding-day photo (image URL or data: URI)
-  now: '',                       // recent photo
-  gallery: ['', '', '', '', '', ''] // up to any number of memories
+  then: 'photos/then.jpg',       // wedding-day photo
+  now: 'photos/now.jpg',         // recent photo
+  gallery: ['photos/1.jpg', 'photos/2.jpg', 'photos/3.jpg', 'photos/4.jpg', 'photos/5.jpg', 'photos/6.jpg'] // add or remove lines as you like
 };
 const EVENT = new Date('2027-02-27T19:00:00+05:30');
 /* ===================================== */
@@ -235,15 +252,18 @@ tick(); setInterval(tick, 1000);
 /* ---- Photos ---- */
 const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const frame = (src, label, hint) => `<div class="frame"><div class="inner">${src ? `<img src="${esc(src)}" alt="${esc(label)}">` : `${cam}<span>${hint}</span>`}</div>${label ? `<span class="tag">${label}</span>` : ''}</div>`;
+const frame = (src, label, hint) => `<div class="frame"><div class="inner" data-hint="${esc(hint)}">${src ? `<img src="${esc(src)}" alt="${esc(label || hint)}" loading="lazy">` : `${cam}<span>${hint}</span>`}</div>${label ? `<span class="tag">${label}</span>` : ''}</div>`;
 $('pair').innerHTML = frame(PHOTOS.then, 'Then · तब', 'Wedding day photo') + frame(PHOTOS.now, 'Now · अब', 'Recent photo');
 $('gal').innerHTML = PHOTOS.gallery.map((s, i) => frame(s, '', 'Memory ' + (i + 1))).join('');
+document.querySelectorAll('.inner img').forEach(img => img.addEventListener('error', () => {
+  const box = img.parentElement; box.innerHTML = cam + '<span></span>'; box.lastChild.textContent = box.dataset.hint;
+}));
 const step = dir => { const g = $('gal'); g.scrollBy({ left: dir * (g.firstElementChild?.offsetWidth + 16 || 260), behavior: reduce ? 'auto' : 'smooth' }); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 $('gal').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 
 /* ---- Music ---- */
-let actx = null, playing = false, melodyTimer = null;
+let actx = null, playing = false, melodyTimer = null, useSynth = false;
 function startSynth() {
   if (!actx) {
     actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -278,9 +298,13 @@ function stopSynth() { clearTimeout(melodyTimer); actx && actx.suspend(); }
 $('music').onclick = async () => {
   playing = !playing;
   try {
-    if (MUSIC_SRC) { const a = $('audio'); if (!a.src) a.src = MUSIC_SRC; playing ? await a.play() : a.pause(); }
+    if (MUSIC_SRC && !useSynth) { const a = $('audio'); if (!a.src) a.src = MUSIC_SRC; playing ? await a.play() : a.pause(); }
     else playing ? await startSynth() : stopSynth();
-  } catch (e) { playing = false; }
+  } catch (e) {
+    // audio file missing or blocked: fall back to the built-in melody
+    if (MUSIC_SRC && !useSynth && playing) { useSynth = true; try { await startSynth(); } catch (e2) { playing = false; } }
+    else playing = false;
+  }
   $('music').setAttribute('aria-pressed', playing);
   $('musicLabel').textContent = playing ? 'Pause music' : 'Play music';
 };
@@ -328,9 +352,10 @@ if (renderer) {
   const HI = '"Tiro Devanagari Hindi", serif', EN = 'Marcellus, Georgia, serif', SANS = 'Mukta, sans-serif', YA = '"Yatra One", serif';
   const GOLD = '#f4a62a', INK = '#fbf2e8', SOFT = '#ead7d0';
 
+  const S = Math.min(1.6, renderer.capabilities.maxTextureSize / H);
   function makeTex(draw) {
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const c = cv.getContext('2d'); base(c); draw(c);
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+    const c = cv.getContext('2d'); c.scale(S, S); base(c); draw(c);
     const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
   }
   const drawCover = c => {
@@ -398,12 +423,62 @@ if (renderer) {
   scene.add(sparkles);
 
   let open = 0, target = 0, px = 0, py = 0;
-  const btn = $('openBtn');
-  const toggle = () => { target = target ? 0 : 1; if (reduce) open = target; btn.textContent = target ? 'Close the card' : 'Open the invitation'; };
-  btn.onclick = toggle;
-  let down = null;
-  canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
-  canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) toggle(); down = null; });
+  let Z = 1, zc = 1, panX = 0, panY = 0, page = 0, camX = 0, dist = 10, narrow = false, lastTap = 0;
+  const btn = $('openBtn'), tools = $('tools'), bottomEl = hero.querySelector('.bottom');
+  const setZoom = v => { Z = Math.max(1, Math.min(4, v)); };
+  function updatePage() { $('pageLbl').textContent = `Page ${page + 1} of 2`; $('pgPrev').disabled = page === 0; $('pgNext').disabled = page === 1; }
+  function setOpen(v) {
+    target = v; if (reduce) open = v;
+    Z = 1; panX = panY = 0; page = 0; updatePage();
+    btn.textContent = v ? 'Close the card' : 'Open the invitation';
+    tools.hidden = $('zhint').hidden = !v;
+    hero.classList.toggle('is-open', !!v);
+    canvas.style.touchAction = v ? 'none' : 'pan-y';
+  }
+  const goPage = d => { page = Math.max(0, Math.min(1, page + d)); Z = 1; panX = panY = 0; updatePage(); };
+  btn.onclick = () => setOpen(target ? 0 : 1);
+  $('zIn').onclick = () => setZoom(Z * 1.5);
+  $('zOut').onclick = () => setZoom(Z / 1.5);
+  $('pgPrev').onclick = () => goPage(-1);
+  $('pgNext').onclick = () => goPage(1);
+
+  // touch & mouse: tap to open, pinch / wheel / double-tap to zoom, drag to pan, swipe to turn page
+  const pts = new Map(); let g0 = null;
+  const wpp = () => 2 * dist * Math.tan(camera.fov * Math.PI / 360) / canvas.clientHeight;
+  canvas.addEventListener('pointerdown', e => {
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const a = [...pts.values()];
+    const multi = a.length > 1;
+    g0 = { x: e.clientX, y: e.clientY, moved: multi, multi: multi || (g0 && g0.multi), d: multi ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0, z: Z };
+  });
+  canvas.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p || !g0) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (Math.hypot(e.clientX - g0.x, e.clientY - g0.y) > 8) g0.moved = true;
+    if (!target) return;
+    if (pts.size > 1) { const a = [...pts.values()]; if (g0.d) setZoom(g0.z * Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) / g0.d); }
+    else { const k = wpp(); panX -= dx * k; panY += dy * k; }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if (!g0 || pts.size) return;
+    const dx = e.clientX - g0.x, dy = e.clientY - g0.y;
+    if (!g0.moved && !g0.multi) {
+      if (!target) setOpen(1);
+      else {
+        const now = Date.now();
+        if (now - lastTap < 330) {
+          if (Z > 1.3) { Z = 1; panX = panY = 0; }
+          else { const r = canvas.getBoundingClientRect(), k = wpp(); Z = 2.5; panX += (e.clientX - r.left - r.width / 2) * k; panY -= (e.clientY - r.top - r.height / 2) * k; }
+          lastTap = 0;
+        } else lastTap = now;
+      }
+    } else if (target && narrow && !g0.multi && Z < 1.1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goPage(dx < 0 ? 1 : -1);
+    g0 = null;
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { if (!target) return; e.preventDefault(); setZoom(Z * Math.exp(-e.deltaY * .0015)); }, { passive: false });
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1; });
 
   function resize() {
@@ -423,16 +498,30 @@ if (renderer) {
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     open += (target - open) * Math.min(1, dt * 2.2);
     const e = ease(Math.max(0, Math.min(1, open)));
-    pivot.rotation.y = -e * Math.PI * .94;
+    const nw = camera.aspect < .85;
+    if (nw !== narrow) { narrow = nw; tools.classList.toggle('narrow', narrow); }
+    const calm = 1 - e * .92; // keep the open card steady for reading
+    pivot.rotation.y = -e * Math.PI * (narrow ? .99 : .95);
     card.position.x = e * CW / 2;
-    card.position.y = reduce ? 0 : Math.sin(t * .9) * .06 + .1;
-    card.rotation.y += ((reduce ? 0 : px * .18) + (1 - e) * (reduce ? 0 : Math.sin(t * .5) * .12) - card.rotation.y) * .06;
-    card.rotation.x += ((reduce ? 0 : py * .1) - card.rotation.x) * .06;
-    // fit camera to card width/height
-    const wNeed = (CW + .6) + e * CW, hNeed = CH + 1.6;
-    const vfov = camera.fov * Math.PI / 180, tanH = Math.tan(vfov / 2);
-    const dist = Math.max(hNeed / 2 / tanH, wNeed / 2 / (tanH * camera.aspect));
-    camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
+    card.position.y = reduce ? 0 : (Math.sin(t * .9) * .06 + .1) * calm;
+    card.rotation.y += ((reduce ? 0 : px * .18 * calm) + (1 - e) * (reduce ? 0 : Math.sin(t * .5) * .12) - card.rotation.y) * .06;
+    card.rotation.x += ((reduce ? 0 : py * .1 * calm) - card.rotation.x) * .06;
+    // fit camera: whole card on wide screens, one page at a time on phones
+    const wNeed = narrow ? CW + .6 - e * .4 : CW + .6 + e * CW;
+    const hNeed = narrow ? CH + 1.6 - e * 1.3 : CH + 1.6 - e * .6;
+    const tanH = Math.tan(camera.fov * Math.PI / 360);
+    // keep the open card clear of the buttons at the bottom
+    const frac = Math.min(.45, (bottomEl.offsetHeight + 8) / Math.max(1, hero.clientHeight)) * e;
+    const fit = Math.max(hNeed / (1 - frac) / 2 / tanH, wNeed / 2 / (tanH * camera.aspect));
+    zc += (Z - zc) * Math.min(1, dt * 10);
+    dist = fit / zc;
+    const vw = 2 * dist * tanH * camera.aspect, vh = 2 * dist * tanH;
+    const vis = vh * (1 - frac), oy = -vh * frac / 2;
+    const mx = Math.max(0, (wNeed - .4 - vw) / 2), my = Math.max(0, (hNeed - .4 - vis) / 2);
+    panX = Math.max(-mx, Math.min(mx, panX)); panY = Math.max(-my, Math.min(my, panY));
+    const tx = narrow ? (page ? 1 : -1) * CW / 2 * e : 0;
+    camX += (tx - camX) * (reduce ? 1 : Math.min(1, dt * 6));
+    camera.position.set(camX + panX, panY + oy, dist); camera.lookAt(camX + panX, panY + oy, 0);
     if (!reduce) {
       for (let i = 0; i < COUNT; i++) {
         const p = P[i];
